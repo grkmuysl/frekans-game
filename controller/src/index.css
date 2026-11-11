@@ -1,0 +1,332 @@
+:root {
+  --bg: #0b1020;
+  --card: #151b33;
+  --accent: #5ec2ff;
+  --text: #f2f5ff;
+  --muted: #8b93b0;
+  --input: #1e2542;
+  --green: #3dd68c;
+  --red: #ff6b6b;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px calc(32px + env(safe-area-inset-bottom));
+  gap: 8px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--accent);
+  letter-spacing: 3px;
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card.center {
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+
+.code-input,
+.text-input {
+  width: 100%;
+  background: var(--input);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  color: var(--text);
+  padding: 16px;
+  font-size: 20px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.code-input {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 14px;
+  text-transform: uppercase;
+}
+
+.code-input:focus,
+.text-input:focus {
+  border-color: var(--accent);
+}
+
+.btn {
+  margin-top: 14px;
+  width: 100%;
+  background: var(--accent);
+  color: #06213a;
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.05s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--input);
+  margin-top: 20px;
+}
+
+.error {
+  color: var(--red);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
+.muted {
+  color: var(--muted);
+  margin: 0;
+}
+
+.muted.small {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.connected {
+  color: var(--green);
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.dot-online {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 6px rgba(61, 214, 140, 0.15);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 4px solid var(--input);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.final {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  margin: 6px 0 18px;
+}
+
+/* Rol rozeti */
+.role {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.role-clue {
+  background: rgba(148, 116, 255, 0.18);
+  color: #b79dff;
+}
+.role-captain {
+  background: rgba(94, 194, 255, 0.18);
+  color: var(--accent);
+}
+.role-idle {
+  background: var(--input);
+  color: var(--muted);
+}
+
+.clue-line {
+  text-align: center;
+  font-size: 18px;
+  margin: 4px 0 0;
+}
+
+.silence {
+  font-size: 56px;
+  margin: 0;
+}
+
+.reveal-score {
+  color: var(--green);
+  font-size: 34px;
+  font-weight: 900;
+  margin: 16px 0 4px;
+}
+
+/* Kadran */
+.dial {
+  margin: 16px 0;
+}
+.dial-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.dial-labels span:last-child {
+  text-align: right;
+}
+.dial-track {
+  position: relative;
+  height: 28px;
+  background: var(--input);
+  border-radius: 14px;
+}
+.band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 14px;
+}
+.band12 {
+  background: rgba(94, 194, 255, 0.18);
+}
+.band8 {
+  background: rgba(94, 194, 255, 0.35);
+}
+.band4 {
+  background: rgba(61, 214, 140, 0.85);
+}
+.target-line {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--green);
+  border-radius: 2px;
+}
+.my-needle {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  width: 5px;
+  margin-left: -2.5px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.locked-needle {
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  width: 5px;
+  margin-left: -2.5px;
+  background: var(--text);
+  border-radius: 3px;
+}
+
+/* Kaydirici */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  margin: 6px 0;
+}
+.range::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--input);
+}
+.range::-moz-range-track {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--input);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #06213a;
+  margin-top: -11px;
+  cursor: pointer;
+}
+.range::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #06213a;
+  cursor: pointer;
+}
+
+.center {
+  text-align: center;
+}
